@@ -1,0 +1,28 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kargo-controller-argo-rollouts-reader
+  namespace: kargo
+rules:
+  - apiGroups:
+      - "rollouts.argoproj.io"
+    resources:
+      - rollouts
+    verbs:
+      - get
+      - list
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kargo-controller-argo-rollouts-reader-binding
+  namespace: kargo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kargo-controller-argo-rollouts-reader
+subjects:
+  - kind: ServiceAccount
+    name: kargo-controller
+    namespace: kargo
