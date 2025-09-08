@@ -4,6 +4,8 @@ helm repo add prometheus-community https://prometheus-community.github.io/helm-c
 helm repo update
 helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack --namespace monitoring --create-namespace --wait
 
+kubectl get secrets kube-prometheus-stack-grafana -n monitoring  -o json | jq -r '.data["admin-password"]' > secrets/secret.txt
+
 echo "Prometheus stack deployed successfully."
 read -p "Do you want to deploy open telemetry? (y/n): " choice
 
