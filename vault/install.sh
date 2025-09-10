@@ -40,7 +40,7 @@ done
     kubernetes_ca_cert=@/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
 "
  kubectl exec -n ${NAMESPACE} -it vault-0 -- sh -c "
-    vault login ${VAULT_ROOT_TOKEN} && vault write auth/kubernetes/role/demo-role \
+    vault login ${VAULT_ROOT_TOKEN} && vault write auth/kubernetes/role/default \
     bound_service_account_names='*' \
     bound_service_account_namespaces='*' \
     policies=kv2_read \
