@@ -24,7 +24,7 @@ pass=$(openssl rand -base64 48 | tr -d "=+/" | head -c 32)
 hashed_pass=$(htpasswd -bnBC 10 "" "$pass" | tr -d ':\n')
 signing_key=$(openssl rand -base64 48 | tr -d "=+/" | head -c 32)
 
-echo "$pass" > ./kargo/secrets/secret.txt
+echo "$pass" > secrets/secret.txt
 
 helm install kargo \
   oci://ghcr.io/akuity/kargo-charts/kargo \
